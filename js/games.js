@@ -1,0 +1,53 @@
+const games = [
+  {
+    id: 2000,
+    name: "Donkey Kong Country™ Returns HD", // input text
+    description: "Donkey Kong Country Returns HD es un juego de plataformas en el que los jugadores controlan a Donkey Kong y Diddy Kong mientras atraviesan niveles llenos de obstáculos, enemigos y secretos. El objetivo es rescatar a los amigos de Donkey Kong y recuperar los plátanos robados por los malvados Tiki Tak Tribe. Con gráficos mejorados, controles precisos y una jugabilidad desafiante, este juego ofrece una experiencia divertida y emocionante para los fanáticos de la serie.",    // textarea
+    price: 169819, // number
+    image:         // url -> file
+      "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/d7e15809208f425ab20caca6f40e3b6d_1024",
+    category: "Action",  // select
+    createdAt: "2024-01-10T15:45:00Z",  // date -> cuando se cargó el juego por un admin
+
+  },
+  {
+    id: 1000,
+    name: "Super Mario Party™ Jamboree",
+    price: 75200,
+    category: "Board",
+    image:
+      "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/49ff5c5e983d4a2a8682588179d496c5_1024",
+    description: "Super Mario Party™ Jamboree es un juego de fiesta multijugador que ofrece una experiencia divertida y emocionante para jugadores de todas las edades. Con una variedad de minijuegos, tableros interactivos y modos de juego, los jugadores pueden competir entre sí o colaborar en desafíos cooperativos. El juego presenta a los personajes icónicos de Mario y sus amigos, y permite a los jugadores disfrutar de la diversión de las fiestas en cualquier momento y lugar.",
+    createdAt: "2024-02-15T10:30:00Z",
+  },
+  {
+    id: 3000,
+    name: "Xenoblade Chronicles™ X",
+    price: 79999,
+    category: "Action",
+    image:
+      "https://assets.nintendo.com/image/upload/ar_16:9,c_lpad,w_656/b_white/f_auto/q_auto/ncom/software/switch/70010000088832/d33ed7f51de601b10cafa5814fd786bbad317b0421a43d54917a2c647be2f23b",
+    description: "Xenoblade Chronicles™ X es un juego de rol de acción en el que los jugadores exploran un vasto mundo abierto lleno de paisajes impresionantes, criaturas únicas y misiones emocionantes. Los jugadores asumen el papel de un piloto que debe luchar contra enemigos, descubrir secretos y formar alianzas mientras buscan sobrevivir en un planeta alienígena. Con un sistema de combate dinámico, personalización de personajes y una historia envolvente, Xenoblade Chronicles™ X ofrece una experiencia épica para los fanáticos del género.",
+    createdAt: "2025-08-20T14:15:00Z",
+  },
+  {
+    id: 3150,
+    name: "Luigi's Mansion™ 2 HD",
+    price: 59999,
+    category: "Adventure",
+    image:
+      "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/776b97135e90471e88842504a56ee583_1024",
+    description: "Luigi's Mansion™ 2 HD es un juego de aventuras en el que los jugadores controlan a Luigi mientras explora mansiones embrujadas llenas de fantasmas y misterios. Armado con su confiable aspiradora, Luigi debe capturar a los fantasmas, resolver acertijos y descubrir secretos ocultos en cada nivel. Con gráficos mejorados, una atmósfera espeluznante y una jugabilidad divertida, Luigi's Mansion™ 2 HD ofrece una experiencia emocionante y entretenida para los fanáticos de la serie.",
+    createdAt: "2021-05-05T12:00:00Z",
+  },
+  {
+    id: 4000,
+    name: "The Legend of Zelda™: Tears of the Kingdom",
+    price: 41400,
+    category: "Adventure",
+    image:
+      "https://assets.nintendo.com/image/upload/ar_16:9,c_lpad,w_656/b_white/f_auto/q_auto/ncom/software/switch/70010000063714/956c12eb1a4c9e68b494cca7efd23d20ba8a789a5eb02589affae64bc6bc3282",
+    description: "The Legend of Zelda™: Tears of the Kingdom es un juego de aventuras y acción en el que los jugadores asumen el papel de Link mientras exploran un vasto mundo lleno de misterios, enemigos y desafíos. Con una historia épica, acertijos ingeniosos y combates emocionantes, los jugadores deben embarcarse en una misión para salvar el reino de Hyrule y descubrir los secretos detrás de las lágrimas del reino. Con gráficos impresionantes y una jugabilidad envolvente, este juego ofrece una experiencia inolvidable para los fanáticos de la serie.",
+    createdAt: "2023-03-03T09:00:00Z",
+  },
+];

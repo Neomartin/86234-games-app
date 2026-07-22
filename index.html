@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GamesApp</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="/css/styles.css">
+
+</head>
+
+<body data-bs-theme="dark">
+  <header>
+    <!-- As a link -->
+    <nav class="navbar bg-body-tertiary">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">Navbar</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container-lg">
+    <h1 class="text-center py-2">GamesApp</h1>
+
+    <div class="row">
+      <div class="col-12 col-lg-4">
+
+        <div class="form-container">
+          <h2 class="text-center h4">Agregar Juego</h2>
+          <form id="gamesForm">
+
+            <!-- Name -->
+            <div class="mb-1">
+              <label class="form-label">Nombre</label>
+              <input type="text" class="form-control" name="name" required minlength="3" maxlength="100">
+            </div>
+            <!-- Description -->
+            <div class="mb-1">
+              <label class="form-label">Descripción</label>
+              <textarea class="form-control" name="description" required minlength="5" maxlength="2000"></textarea>
+            </div>
+            <!-- Price -->
+            <div class="mb-1">
+              <label class="form-label">Precio</label>
+              <input type="number" class="form-control" name="price" required min="0" max="999999">
+            </div>
+            <!-- Image -->
+            <div class="mb-1">
+              <label class="form-label">Imagen</label>
+              <input type="url" class="form-control" name="image" required>
+            </div>
+            <!-- Category -->
+            <div class="mb-2">
+              <label class="form-label">Categoría</label>
+              <select class="form-select" name="category" required>
+                <option value="">Seleccione una categoría</option>
+                <option value="Action">Acción</option>
+                <option value="Adventure">Aventura</option>
+                <option value="RPG">RPG</option>
+                <option value="Sports">Deportes</option>
+                <option value="Strategy">Estrategia</option>
+              </select>
+            </div>
+
+            <!-- Submit -->
+            <div class="mb-3">
+              <button class="btn btn-primary" type="submit" id="submitBtn">Agregar</button>
+            </div>
+
+          </form>
+
+
+        </div>
+
+
+      </div>
+      <div class="col-12 col-lg-8">
+        <h2 class="text-center h4">Lista de Juego</h2>
+        <div class="filters">FILTROS</div>
+        <div class="table-container">
+          <table class="table table-stripped table-games">
+
+            <thead>
+              <tr>
+                <th>Imagen</th>
+                <th>Nombre</th>
+                <th>Fecha <br> Lanzamiento</th>
+                <th>Precio</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="image-cell">
+                  <img
+                    src="https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/d7e15809208f425ab20caca6f40e3b6d_1024"
+                    alt="No se cargo" class="game-image">
+                </td>
+                <td class="info-cell">
+                  <p class="title">Nombre del Juego</p>
+                  <p class="description">
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quod. Lorem ipsum dolor sit
+                    amet
+                    consectetur adipisicing elit. Quisquam, quod.
+                  </p>
+                </td>
+                <td class="date-cell">
+
+                  2024-01-10T15:45:00Z
+
+                </td>
+                <td class="price-cell">
+                  59.99
+                </td>
+                <td class="actions-cell">
+
+                  <div class="d-flex gap-1">
+                    <button class="btn btn-sm btn-danger">🗑️</button>
+                    <button class="btn btn-sm btn-info">✏️</button>
+                  </div>
+
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+
+        </div>
+
+      </div>
+
+
+  </main>
+
+
+  <script src="/js/games.js"></script>
+</body>
+
+</html>

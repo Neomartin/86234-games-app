@@ -1,0 +1,32 @@
+.table-games {
+  
+  td {
+    vertical-align: middle;
+  }
+
+  .game-image {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 5px;
+  }
+
+  .info-cell {
+
+    .title {
+      font-weight: bold;
+
+    }
+
+    .description {
+      font-size: 0.9rem;
+      color: #aaa;
+    }
+  }
+
+}
+
+.form-container {
+  padding: 0 10px;
+
+}
