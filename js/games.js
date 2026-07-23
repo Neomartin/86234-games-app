@@ -51,3 +51,75 @@ const games = [
     createdAt: "2023-03-03T09:00:00Z",
   },
 ];
+
+// Pintar todos los juegos en la tabla de Games
+// Se ejecuta cuando se carga la página
+// Al clickear el botón de eliminar, se elimina el juego de la tabla y del array de juegos
+// Al clickear el botón de editar, el formulario se llena con los datos del juego y se puede editar y guardar los cambios
+//    .b Cambiar el botón de guardar por uno de actualizar y cambiar el título del formulario a "Editar juego"
+// Tomar los datos que carga el usuario en el formulario y crear un nuevo juego, agregándolo al array de juegos y pintándolo en la tabla
+
+const gamesTableBodyHTML = document.getElementById("gamesTableBody");
+
+// Recorrer el array de juegos y pintar cada juego en la tabla
+games.forEach((juego) => {
+
+  gamesTableBodyHTML.innerHTML += `<tr>
+  <td class="image-cell">
+    <img
+      src="${juego.image}"
+      alt="${juego.name}" class="game-image">
+  </td>
+  <td class="info-cell">
+    <p class="title"> ${ juego.name }  </p>
+    <p class="description"> ${juego.description} </p>
+  </td>
+  <td class="date-cell">
+    ${juego.createdAt}
+  </td>
+  <td class="price-cell">
+    $ ${juego.price}
+  </td>
+  <td class="actions-cell">
+    <div class="d-flex gap-1">
+      
+
+      <button onclick="borrarJuego(${juego.id})" class="btn btn-sm btn-danger" data-bs-toggle="tooltip" data-bs-placement="top"
+        data-bs-title="Borrar producto">
+        <i class="fa-solid fa-trash"></i>
+      </button>
+
+
+      <button class="btn btn-sm btn-success" data-bs-toggle="tooltip" data-bs-placement="top"
+        data-bs-title="Editar producto">
+        <i class="fa-solid fa-pen-to-square"></i>
+      </button>
+    </div>
+
+  </td>
+</tr>`
+
+})
+
+
+function borrarJuego(idenficador) {
+  // 1. recibir el id del juego a borrar.
+  // 2. Buscar en el array de juegos la posición del juego con ese id.
+  // 3. Borrar el juego del array de juegos haciendo un splice
+
+  const indice = games.findIndex((elemento) => {
+    // Si es el elemnto que busco debería coindidir elemento.id con el idenficador
+    // Para determinar que es el elemento que busco, devuelvo true, sino devuelvo false    
+    if(elemento.id === idenficador ) {
+
+      return true
+    }
+  })
+
+
+  games.splice(indice, 1);
+
+  console.log("Juego borrado, array de juegos actualizado: ", games);
+  
+
+}

@@ -17,10 +17,16 @@
       font-weight: bold;
 
     }
-
+    
     .description {
       font-size: 0.9rem;
       color: #aaa;
+      /* Limitar el texto a 2 líneas con puntos suspensivos */
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
   }
 
@@ -28,5 +34,6 @@
 
 .form-container {
   padding: 0 10px;
-
+  max-width: 400px;
+  margin: 0 auto;
 }
