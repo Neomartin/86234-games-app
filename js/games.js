@@ -1,3 +1,11 @@
+// Pintar todos los juegos en la tabla de Games
+// Se ejecuta cuando se carga la página
+// Al clickear el botón de eliminar, se elimina el juego de la tabla y del array de juegos
+// Al clickear el botón de editar, el formulario se llena con los datos del juego y se puede editar y guardar los cambios
+//    .b Cambiar el botón de guardar por uno de actualizar y cambiar el título del formulario a "Editar juego"
+// Tomar los datos que carga el usuario en el formulario y crear un nuevo juego, agregándolo al array de juegos y pintándolo en la tabla
+
+
 const games = [
   {
     id: 2000,
@@ -52,57 +60,77 @@ const games = [
   },
 ];
 
-// Pintar todos los juegos en la tabla de Games
-// Se ejecuta cuando se carga la página
-// Al clickear el botón de eliminar, se elimina el juego de la tabla y del array de juegos
-// Al clickear el botón de editar, el formulario se llena con los datos del juego y se puede editar y guardar los cambios
-//    .b Cambiar el botón de guardar por uno de actualizar y cambiar el título del formulario a "Editar juego"
-// Tomar los datos que carga el usuario en el formulario y crear un nuevo juego, agregándolo al array de juegos y pintándolo en la tabla
-
 const gamesTableBodyHTML = document.getElementById("gamesTableBody");
-
-// Recorrer el array de juegos y pintar cada juego en la tabla
-games.forEach((juego) => {
-
-  gamesTableBodyHTML.innerHTML += `<tr>
-  <td class="image-cell">
-    <img
-      src="${juego.image}"
-      alt="${juego.name}" class="game-image">
-  </td>
-  <td class="info-cell">
-    <p class="title"> ${ juego.name }  </p>
-    <p class="description"> ${juego.description} </p>
-  </td>
-  <td class="date-cell">
-    ${juego.createdAt}
-  </td>
-  <td class="price-cell">
-    $ ${juego.price}
-  </td>
-  <td class="actions-cell">
-    <div class="d-flex gap-1">
-      
-
-      <button onclick="borrarJuego(${juego.id})" class="btn btn-sm btn-danger" data-bs-toggle="tooltip" data-bs-placement="top"
-        data-bs-title="Borrar producto">
-        <i class="fa-solid fa-trash"></i>
-      </button>
+// Necesito obtener el formulario del html para poder leerlo y manipularlo
+const gamesFormHTML = document.getElementById("gamesForm");
 
 
-      <button class="btn btn-sm btn-success" data-bs-toggle="tooltip" data-bs-placement="top"
-        data-bs-title="Editar producto">
-        <i class="fa-solid fa-pen-to-square"></i>
-      </button>
-    </div>
 
-  </td>
-</tr>`
+
+gamesFormHTML.addEventListener("submit", (event) => {
+  // Evito que el formulario se envíe y recargue la página
+  event.preventDefault();
+
+  const el = event.target.elements;
+  // Creo un objeto con los datos del juego nuevo
+  const juegoNuevo = {
+    id: Date.now(),
+    name: el.name.value,
+    description: el.description.value,
+    price: el.price.value,
+    image: el.image.value,
+    category: el.category.value,
+    createdAt: new Date().toISOString()
+  }
+  // Necesito agregar el juego nuevo al array de juegos
+  games.push(juegoNuevo);
+
+
+  Swal.fire("Juego Agregado!", "El juego fue añadido de forma exitosa", "success")
+
+
+  // Refrescamos la tabla de juegos para que se vea el juego nuevo volviendo a pintar
+  pintarJuegos();
+
+
+
 
 })
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function borrarJuego(idenficador) {
+
+  const confirma = confirm("Realmente desea borrar el juego?");
+  // condicion -> confirma === false 
+
+  if(!confirma) {
+    return;
+  }
+
   // 1. recibir el id del juego a borrar.
   // 2. Buscar en el array de juegos la posición del juego con ese id.
   // 3. Borrar el juego del array de juegos haciendo un splice
@@ -114,12 +142,64 @@ function borrarJuego(idenficador) {
 
       return true
     }
+
+    return false
+
   })
 
-
+  // El método splice recibe dos parámetros: el índice del elemento a borrar y la cantidad de elementos a borrar a partir de este indice
   games.splice(indice, 1);
 
-  console.log("Juego borrado, array de juegos actualizado: ", games);
-  
-
+  pintarJuegos();
 }
+
+
+function pintarJuegos() {
+
+  // 1. Limpiar el contenido del body de la tabla de juegos
+  gamesTableBodyHTML.innerHTML = "";
+
+  // 2. Recorrer el array de juegos y por cada juego, crear una fila de la tabla con los datos del juego
+  games.forEach((juego) => {
+
+  gamesTableBodyHTML.innerHTML += `<tr>
+      <td class="image-cell">
+        <img
+          src="${juego.image}"
+          alt="${juego.name}" class="game-image">
+      </td>
+      <td class="info-cell">
+        <p class="title"> ${ juego.name }  </p>
+        <p class="description"> ${juego.description} </p>
+      </td>
+      <td class="date-cell">
+        ${juego.createdAt}
+      </td>
+      <td class="price-cell">
+        $ ${juego.price}
+      </td>
+      <td class="actions-cell">
+        <div class="d-flex gap-1">
+          
+          
+          <button onclick="borrarJuego(${juego.id})" class="btn btn-sm btn-danger" data-bs-toggle="tooltip" data-bs-placement="top"
+            data-bs-title="Borrar producto">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+
+
+          <button class="btn btn-sm btn-success" data-bs-toggle="tooltip" data-bs-placement="top"
+            data-bs-title="Editar producto">
+            <i class="fa-solid fa-pen-to-square"></i>
+          </button>
+        </div>
+
+      </td>
+    </tr>`
+
+  })
+  
+}
+
+// Una vez que se cargó la página, se pintan los juegos en la tabla
+pintarJuegos();
