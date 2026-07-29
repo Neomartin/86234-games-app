@@ -16,7 +16,7 @@ const games = [
       "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/d7e15809208f425ab20caca6f40e3b6d_1024",
     category: "Action",  // select
     createdAt: "2024-01-10T15:45:00Z",  // date -> cuando se cargó el juego por un admin
-
+    stock: 0,
   },
   {
     id: 1000,
@@ -27,6 +27,7 @@ const games = [
       "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/49ff5c5e983d4a2a8682588179d496c5_1024",
     description: "Super Mario Party™ Jamboree es un juego de fiesta multijugador que ofrece una experiencia divertida y emocionante para jugadores de todas las edades. Con una variedad de minijuegos, tableros interactivos y modos de juego, los jugadores pueden competir entre sí o colaborar en desafíos cooperativos. El juego presenta a los personajes icónicos de Mario y sus amigos, y permite a los jugadores disfrutar de la diversión de las fiestas en cualquier momento y lugar.",
     createdAt: "2024-02-15T10:30:00Z",
+    stock: 12,
   },
   {
     id: 3000,
@@ -37,6 +38,7 @@ const games = [
       "https://assets.nintendo.com/image/upload/ar_16:9,c_lpad,w_656/b_white/f_auto/q_auto/ncom/software/switch/70010000088832/d33ed7f51de601b10cafa5814fd786bbad317b0421a43d54917a2c647be2f23b",
     description: "Xenoblade Chronicles™ X es un juego de rol de acción en el que los jugadores exploran un vasto mundo abierto lleno de paisajes impresionantes, criaturas únicas y misiones emocionantes. Los jugadores asumen el papel de un piloto que debe luchar contra enemigos, descubrir secretos y formar alianzas mientras buscan sobrevivir en un planeta alienígena. Con un sistema de combate dinámico, personalización de personajes y una historia envolvente, Xenoblade Chronicles™ X ofrece una experiencia épica para los fanáticos del género.",
     createdAt: "2025-08-20T14:15:00Z",
+    stock: 0,
   },
   {
     id: 3150,
@@ -47,6 +49,7 @@ const games = [
       "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/776b97135e90471e88842504a56ee583_1024",
     description: "Luigi's Mansion™ 2 HD es un juego de aventuras en el que los jugadores controlan a Luigi mientras explora mansiones embrujadas llenas de fantasmas y misterios. Armado con su confiable aspiradora, Luigi debe capturar a los fantasmas, resolver acertijos y descubrir secretos ocultos en cada nivel. Con gráficos mejorados, una atmósfera espeluznante y una jugabilidad divertida, Luigi's Mansion™ 2 HD ofrece una experiencia emocionante y entretenida para los fanáticos de la serie.",
     createdAt: "2021-05-05T12:00:00Z",
+    stock: 7,
   },
   {
     id: 4000,
@@ -57,6 +60,7 @@ const games = [
       "https://assets.nintendo.com/image/upload/ar_16:9,c_lpad,w_656/b_white/f_auto/q_auto/ncom/software/switch/70010000063714/956c12eb1a4c9e68b494cca7efd23d20ba8a789a5eb02589affae64bc6bc3282",
     description: "The Legend of Zelda™: Tears of the Kingdom es un juego de aventuras y acción en el que los jugadores asumen el papel de Link mientras exploran un vasto mundo lleno de misterios, enemigos y desafíos. Con una historia épica, acertijos ingeniosos y combates emocionantes, los jugadores deben embarcarse en una misión para salvar el reino de Hyrule y descubrir los secretos detrás de las lágrimas del reino. Con gráficos impresionantes y una jugabilidad envolvente, este juego ofrece una experiencia inolvidable para los fanáticos de la serie.",
     createdAt: "2023-03-03T09:00:00Z",
+    stock: 25,
   },
 ];
 
@@ -80,7 +84,7 @@ gamesFormHTML.addEventListener("submit", (event) => {
     price: el.price.value,
     image: el.image.value,
     category: el.category.value,
-    createdAt: new Date().toISOString()
+    createdAt: new Date().toISOString(),
   }
   // Necesito agregar el juego nuevo al array de juegos
   games.push(juegoNuevo);
@@ -89,11 +93,8 @@ gamesFormHTML.addEventListener("submit", (event) => {
   Swal.fire("Juego Agregado!", "El juego fue añadido de forma exitosa", "success")
 
 
-  // Refrescamos la tabla de juegos para que se vea el juego nuevo volviendo a pintar
+  // Refrescamos respetando los filtros activos
   pintarJuegos();
-
-
-
 
 })
 
@@ -154,6 +155,7 @@ function borrarJuego(idenficador) {
 }
 
 
+
 function pintarJuegos() {
 
   // 1. Limpiar el contenido del body de la tabla de juegos
@@ -177,6 +179,9 @@ function pintarJuegos() {
       </td>
       <td class="price-cell">
         $ ${juego.price}
+        <br><span class="badge ${juego.stock > 0 ? 'text-bg-success' : 'text-bg-danger'}">
+          Stock: ${juego.stock}
+        </span>
       </td>
       <td class="actions-cell">
         <div class="d-flex gap-1">

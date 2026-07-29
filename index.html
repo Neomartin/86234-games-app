@@ -93,7 +93,36 @@
 
       <div class="col-12 col-lg-8">
         <h2 class="text-center h4">Lista de Juego</h2>
-        <div class="filters">FILTROS</div>
+        <div class="filters row g-2 mb-3">
+          <div class="col-12 col-sm-4">
+            <input type="text" id="filterName" class="form-control" placeholder="Buscar por nombre...">
+          </div>
+          <div class="col-12 col-sm-4">
+            <select id="filterCategory" class="form-select">
+              <option value="">Todas las categorías</option>
+              <option value="Action">Acción</option>
+              <option value="Adventure">Aventura</option>
+              <option value="RPG">RPG</option>
+              <option value="Sports">Deportes</option>
+              <option value="Strategy">Estrategia</option>
+            </select>
+          </div>
+          <div class="col-12 col-sm-4">
+            <select id="filterSort" class="form-select">
+              <option value="">Sin ordenar</option>
+              <option value="name-asc">Nombre A-Z</option>
+              <option value="name-desc">Nombre Z-A</option>
+              <option value="price-asc">Precio menor a mayor</option>
+              <option value="price-desc">Precio mayor a menor</option>
+            </select>
+          </div>
+          <div class="col-12 col-sm-auto d-flex align-items-center">
+            <div class="form-check mb-0">
+              <input class="form-check-input" type="checkbox" id="filterStock">
+              <label class="form-check-label" for="filterStock">Solo con stock</label>
+            </div>
+          </div>
+        </div>
         <div class="table-container">
 
           <!-- #TABLA JUEGOS -->
