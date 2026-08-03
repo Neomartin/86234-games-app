@@ -68,9 +68,68 @@ const gamesTableBodyHTML = document.getElementById("gamesTableBody");
 // Necesito obtener el formulario del html para poder leerlo y manipularlo
 const gamesFormHTML = document.getElementById("gamesForm");
 
+const gamesFilterNameHTML = document.querySelector("#filterName");
+
+const categoryHTML = document.querySelector("#filterCategory");
 
 
+categoryHTML.addEventListener("change", (eventito) => {
+  
+  const categoria = eventito.target.value;
 
+  if(categoria === "") {
+    pintarJuegos(games)
+    return
+  }
+
+  const juegosFiltradosCategoria = games.filter((paco) => {
+
+    const juegoCat = paco.category.toLowerCase()
+
+    if( juegoCat === categoria ) {
+      return true
+    }
+
+  })
+
+  pintarJuegos(juegosFiltradosCategoria)
+
+})
+
+
+// #Filtro por nombre y descripción
+gamesFilterNameHTML.addEventListener("input", (evt) => {
+  
+  // 1. Obtener el valor del input
+  const valor = evt.target.value.toLowerCase(); // Valor del input (lo que el usuario escribio) 
+  // 2. Filtrar el array de juegos por nombre
+  //   a. Para esto vamos a crear un nuevo array que contenga solo los juegos cuyo nombre contenga el valor del input
+  const juegosFiltrados = games.filter((juego) => {
+
+    const nombre = juego.name.toLowerCase()
+    const descripcion = juego.description.toLowerCase()
+
+    // Si el nombre del juego contiene el valor del input, lo agrego al nuevo array
+    if(  nombre.includes(valor) || descripcion.includes(valor)  ) {
+
+      return true
+
+    }
+
+
+  })
+
+  console.log(juegosFiltrados)
+
+  pintarJuegos(juegosFiltrados)
+
+
+  // 3. Pintar los juegos filtrados en la tabla
+
+})
+
+
+// #Evento envío formulario: Carga de juego
 gamesFormHTML.addEventListener("submit", (event) => {
   // Evito que el formulario se envíe y recargue la página
   event.preventDefault();
@@ -85,10 +144,12 @@ gamesFormHTML.addEventListener("submit", (event) => {
     image: el.image.value,
     category: el.category.value,
     createdAt: new Date().toISOString(),
+    stock: Math.floor(Math.random() * 10), // Genero un stock aleatorio entre 0 y 10
   }
   // Necesito agregar el juego nuevo al array de juegos
   games.push(juegoNuevo);
 
+  console.log(games);
 
   Swal.fire("Juego Agregado!", "El juego fue añadido de forma exitosa", "success")
 
@@ -98,31 +159,7 @@ gamesFormHTML.addEventListener("submit", (event) => {
 
 })
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// #Borrar juego
 function borrarJuego(idenficador) {
 
   const confirma = confirm("Realmente desea borrar el juego?");
@@ -135,7 +172,6 @@ function borrarJuego(idenficador) {
   // 1. recibir el id del juego a borrar.
   // 2. Buscar en el array de juegos la posición del juego con ese id.
   // 3. Borrar el juego del array de juegos haciendo un splice
-
   const indice = games.findIndex((elemento) => {
     // Si es el elemnto que busco debería coindidir elemento.id con el idenficador
     // Para determinar que es el elemento que busco, devuelvo true, sino devuelvo false    
@@ -143,7 +179,6 @@ function borrarJuego(idenficador) {
 
       return true
     }
-
     return false
 
   })
@@ -151,18 +186,17 @@ function borrarJuego(idenficador) {
   // El método splice recibe dos parámetros: el índice del elemento a borrar y la cantidad de elementos a borrar a partir de este indice
   games.splice(indice, 1);
 
-  pintarJuegos();
+  pintarJuegos(games);
 }
 
 
-
-function pintarJuegos() {
+function pintarJuegos(listaJuegos) {
 
   // 1. Limpiar el contenido del body de la tabla de juegos
   gamesTableBodyHTML.innerHTML = "";
 
   // 2. Recorrer el array de juegos y por cada juego, crear una fila de la tabla con los datos del juego
-  games.forEach((juego) => {
+  listaJuegos.forEach((juego) => {
 
   gamesTableBodyHTML.innerHTML += `<tr>
       <td class="image-cell">
@@ -207,4 +241,4 @@ function pintarJuegos() {
 }
 
 // Una vez que se cargó la página, se pintan los juegos en la tabla
-pintarJuegos();
+pintarJuegos(games);
