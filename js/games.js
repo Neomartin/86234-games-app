@@ -72,10 +72,145 @@ const gamesFilterNameHTML = document.querySelector("#filterName");
 
 const categoryHTML = document.querySelector("#filterCategory");
 
+const selectSortHTML = document.getElementById("filterSort");
+
+
+selectSortHTML.addEventListener("change", (evento) => {
+
+  const valor = evento.target.value;  // "name-asc"         ➡️ string
+                                      // "category-asc"     ➡️ string
+                                      // "price-desc"       ➡️ number
+                                      // "stock-asc"        ➡️ number
+                                      // "id-desc"          ➡️ number
+                                      // "description-asc"  ➡️ string
+  
+  const valorSeparado = valor.split("-") // ["name", "asc"]
+  
+  console.log(valorSeparado)
+
+  const propiedad = valorSeparado[0]  // "name" "description" "category" "price" "stock" "id"
+  const orden = valorSeparado[1]      // "asc"
+  // let direccion;
+  // if(orden === "asc") {
+  //   direccion = 1;
+  // } elseif(orden === "desc") {
+  //   direccion = -1;
+  // }
+
+  const direccion = orden === "asc" ? 1 : -1;
+
+  const juegosOrdenados = games.toSorted((a, b) => {
+
+    if(    typeof a[propiedad] === "string"  ) {
+
+      // Voy aplicar un filtro por texto de name
+      // if(orden === "asc") {
+        return a[propiedad].localeCompare(b[propiedad]) * direccion;
+      // } else {
+      //   return b[propiedad].localeCompare(a[propiedad])
+      // }
+    }
+
+
+    if( typeof a[propiedad] === "number" ) {
+
+      // if(orden === "asc") {
+        return a[propiedad] - b[propiedad] * direccion;
+      // } else {
+      //   return b[propiedad] - a[propiedad]
+      // }
+
+
+
+    }
+
+    // if(propiedad === "category") {
+    //   // Voy aplicar un filtro por texto de category
+    //   if(orden === "asc") {
+    //     return a.category.localeCompare(b.category)
+    //   } else {
+    //     return b.category.localeCompare(a.category)
+    //   } 
+    // }
+
+    // if(propiedad === "description") {
+    //   // Voy aplicar un filtro por texto de description
+    //   if(orden === "asc") {
+    //     return a.description.localeCompare(b.description)
+    //   } else {
+    //     return b.description.localeCompare(a.description)
+    //   }
+    // }
+
+
+    // if(propiedad === "price") {
+    //   // Voy aplicar un filtro por precio (ordenamiento numérico)
+    // }
+
+
+  })
+
+
+  pintarJuegos(juegosOrdenados)
+
+})
+
+
+
+const stockCheckboxHTML = document.getElementById("filterStock");
+
+
+stockCheckboxHTML.addEventListener("change", (evento) => {
+
+  const isChecked = evento.target.checked;
+
+   if(!isChecked){
+    pintarJuegos(games)
+    return
+  }
+
+  // Si el filtro es true (esta activo) necesito filtrar solo aquellos juegos que tengan stock -> juego.stock > 0
+  const juegosConStock = games.filter((juego) => {
+
+    // Condición para que se agregue al array resultante
+    if(juego.stock > 0) {
+ 
+     return true
+
+    }
+
+  })
+
+  // const juegosConStock = games.filter(juego => juego.stock)
+
+  // Resultado de juegos con stock
+  console.log(juegosConStock)
+  // Pintar los juegos que superaron el filtro
+  pintarJuegos(juegosConStock)
+
+})
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 categoryHTML.addEventListener("change", (eventito) => {
   
-  const categoria = eventito.target.value;
+  const categoria = eventito.target.value.toLowerCase();
 
   if(categoria === "") {
     pintarJuegos(games)
@@ -159,38 +294,9 @@ gamesFormHTML.addEventListener("submit", (event) => {
 
 })
 
-// #Borrar juego
-function borrarJuego(idenficador) {
-
-  const confirma = confirm("Realmente desea borrar el juego?");
-  // condicion -> confirma === false 
-
-  if(!confirma) {
-    return;
-  }
-
-  // 1. recibir el id del juego a borrar.
-  // 2. Buscar en el array de juegos la posición del juego con ese id.
-  // 3. Borrar el juego del array de juegos haciendo un splice
-  const indice = games.findIndex((elemento) => {
-    // Si es el elemnto que busco debería coindidir elemento.id con el idenficador
-    // Para determinar que es el elemento que busco, devuelvo true, sino devuelvo false    
-    if(elemento.id === idenficador ) {
-
-      return true
-    }
-    return false
-
-  })
-
-  // El método splice recibe dos parámetros: el índice del elemento a borrar y la cantidad de elementos a borrar a partir de este indice
-  games.splice(indice, 1);
-
-  pintarJuegos(games);
-}
 
 
-function pintarJuegos(listaJuegos) {
+function pintarJuegos(listaJuegos = games) {
 
   // 1. Limpiar el contenido del body de la tabla de juegos
   gamesTableBodyHTML.innerHTML = "";
@@ -238,6 +344,38 @@ function pintarJuegos(listaJuegos) {
 
   })
   
+}
+
+
+
+// #Borrar juego
+function borrarJuego(idenficador) {
+
+  const confirma = confirm("Realmente desea borrar el juego?");
+  // condicion -> confirma === false 
+
+  if(!confirma) {
+    return;
+  }
+
+  // 1. recibir el id del juego a borrar.
+  // 2. Buscar en el array de juegos la posición del juego con ese id.
+  // 3. Borrar el juego del array de juegos haciendo un splice
+  const indice = games.findIndex((elemento) => {
+    // Si es el elemnto que busco debería coindidir elemento.id con el idenficador
+    // Para determinar que es el elemento que busco, devuelvo true, sino devuelvo false    
+    if(elemento.id === idenficador ) {
+
+      return true
+    }
+    return false
+
+  })
+
+  // El método splice recibe dos parámetros: el índice del elemento a borrar y la cantidad de elementos a borrar a partir de este indice
+  games.splice(indice, 1);
+
+  pintarJuegos(games);
 }
 
 // Una vez que se cargó la página, se pintan los juegos en la tabla
