@@ -1,3 +1,6 @@
+// Importar la función de formateo de fecha desde el archivo format-date.js
+import { formatearFecha } from "./format-date.js"; 
+
 // Pintar todos los juegos en la tabla de Games
 // Se ejecuta cuando se carga la página
 // Al clickear el botón de eliminar, se elimina el juego de la tabla y del array de juegos
@@ -315,7 +318,7 @@ function pintarJuegos(listaJuegos = games) {
         <p class="description"> ${juego.description} </p>
       </td>
       <td class="date-cell">
-        ${juego.createdAt}
+        ${   formatearFecha(juego.createdAt)   }
       </td>
       <td class="price-cell">
         $ ${juego.price}
@@ -380,3 +383,8 @@ function borrarJuego(idenficador) {
 
 // Una vez que se cargó la página, se pintan los juegos en la tabla
 pintarJuegos(games);
+
+
+
+
+
