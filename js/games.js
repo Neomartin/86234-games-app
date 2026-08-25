@@ -112,7 +112,6 @@ selectSortHTML.addEventListener("change", (evento) => {
 })
 
 
-
 const stockCheckboxHTML = document.getElementById("filterStock");
 
 
@@ -154,7 +153,12 @@ async function obtenerJuegos() {
 
     const respuesta = await axios.get(`${API_URL}/games`);
 
+
     games = respuesta.data; // Juegos obtenidos desde mi server
+
+    console.log("Respuesta axios", respuesta)
+
+    console.log("Juegos obtenidos desde mockapi",  games)
 
     pintarJuegos(games);
 
@@ -166,17 +170,6 @@ async function obtenerJuegos() {
 }
 
 obtenerJuegos()
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -238,46 +231,55 @@ gamesFilterNameHTML.addEventListener("input", (evt) => {
 
 
 
-
-
-
-
-
-
-
-
-
-
 // #Evento envío formulario: Carga de juego
 gamesFormHTML.addEventListener("submit", async(event) => {
-  // Evito que el formulario se envíe y recargue la página
-  event.preventDefault();
 
-  const el = event.target.elements;
-  // Creo un objeto con los datos del juego nuevo
-  const juegoNuevo = {
-    id: Date.now(),
-    name: el.name.value,
-    description: el.description.value,
-    price: el.price.value,
-    image: el.image.value,
-    category: el.category.value,
-    createdAt: new Date().toISOString(),
-    stock: Math.floor(Math.random() * 10), // Genero un stock aleatorio entre 0 y 10
+  try {
+    
+        // Evito que el formulario se envíe y recargue la página
+      event.preventDefault();
+
+      const el = event.target.elements;
+      // Creo un objeto con los datos del juego nuevo
+      const juegoNuevo = {
+        id: Date.now(),
+        name: el.name.value,
+        description: el.description.value,
+        price: el.price.value,
+        image: el.image.value,
+        category: el.category.value,
+        createdAt: new Date().toISOString(),
+        stock: Math.floor(Math.random() * 10), // Genero un stock aleatorio entre 0 y 10
+      }
+      // Necesito agregar el juego nuevo al array de juegos
+      // games.push(juegoNuevo);
+
+      // localStorage.setItem("games", JSON.stringify(games));
+      const respuesta = await axios.post(`${API_URL}/games`, juegoNuevo)
+
+      console.log(respuesta);
+
+      Swal.fire("Juego Agregado!", "El juego fue añadido de forma exitosa", "success")
+
+
+      // Obtenemos los juegos nuevamente desde el servidor para que se vea reflejado el nuevo juego en la tabla
+      obtenerJuegos()
+
+      gamesFormHTML.reset(); // Limpio el formulario
+
+      el.name.focus(); // Pongo el foco en el primer input del formulario
+
+  } catch (error) {
+
+    console.log(error)
+
+    Swal.fire("Error", "Hubo un error al guardar el juego", "error")
+
   }
-  // Necesito agregar el juego nuevo al array de juegos
-  games.push(juegoNuevo);
-
-  // localStorage.setItem("games", JSON.stringify(games));
-  await axios.post(`${API_URL}/games`, juegoNuevo)
-
-  console.log(games);
-
-  Swal.fire("Juego Agregado!", "El juego fue añadido de forma exitosa", "success")
 
 
-  // Refrescamos respetando los filtros activos
-  pintarJuegos();
+
+  
 
 })
 
@@ -290,6 +292,24 @@ function pintarJuegos(listaJuegos = games) {
 
   // 2. Recorrer el array de juegos y por cada juego, crear una fila de la tabla con los datos del juego
   listaJuegos.forEach((juego) => {
+
+    const TR = document.createElement("tr");
+    const TD_IMG = document.createElement("td"); // <td></td>
+
+    TD_IMG.classList.add("image-cell"); // <td class="image-cell"></td>
+    IMG = document.createElement("img"); // <img>
+    IMG.classList.add("game-image"); // <img class="game-image">
+    IMG.src = juego.image; // <img class="game-image" src="...">
+    IMG.alt = juego.name;
+
+    TD_IMG.appendChild(IMG); // <td class="image-cell"><img class="game-image" src="..." alt="..."></td>
+
+    TR.appendChild(TD_IMG); // <tr><td class="image-cell"><img class="game-image" src="..." alt="..."></td></tr>
+
+
+    // TR.style.borderStyle = "red"
+
+
 
   gamesTableBodyHTML.innerHTML += `<tr>
       <td class="image-cell">
@@ -314,7 +334,7 @@ function pintarJuegos(listaJuegos = games) {
         <div class="d-flex gap-1">
           
           
-          <button onclick="borrarJuego(${juego.id})" class="btn btn-sm btn-danger" data-bs-toggle="tooltip" data-bs-placement="top"
+          <button data-delete-id="${juego.id}" class="btn btn-sm btn-danger" data-bs-toggle="tooltip" data-bs-placement="top"
             data-bs-title="Borrar producto">
             <i class="fa-solid fa-trash"></i>
           </button>
@@ -330,13 +350,30 @@ function pintarJuegos(listaJuegos = games) {
     </tr>`
 
   })
+
+
+  const deleteButtonsHTML = document.querySelectorAll("[data-delete-id]");
+
+  deleteButtonsHTML.forEach(boton => {
+
+    boton.addEventListener("click", (evento) => {
+
+      // get button data-delete-id attribute value 
+      const id = evento.currentTarget.dataset.deleteId;
+
+      borrarJuego(id)
+    })
+
+  })
   
 }
 
 
 
+
+
 // #Borrar juego
-function borrarJuego(idenficador) {
+async function borrarJuego(idenficador) {
 
   const confirma = confirm("Realmente desea borrar el juego?");
   // condicion -> confirma === false 
@@ -344,26 +381,52 @@ function borrarJuego(idenficador) {
   if(!confirma) {
     return;
   }
+  try {
+    
+    await axios.delete(`${API_URL}/games/${idenficador}`);
 
-  // 1. recibir el id del juego a borrar.
-  // 2. Buscar en el array de juegos la posición del juego con ese id.
-  // 3. Borrar el juego del array de juegos haciendo un splice
-  const indice = games.findIndex((elemento) => {
-    // Si es el elemnto que busco debería coindidir elemento.id con el idenficador
-    // Para determinar que es el elemento que busco, devuelvo true, sino devuelvo false    
-    if(elemento.id === idenficador ) {
+    obtenerJuegos()
 
-      return true
-    }
-    return false
+    Swal.fire({
+      icon: 'success',
+      title: 'Juego eliminado',
+      text: 'El juego fue eliminado de forma exitosa',
+      timer: 1500,
+      position: "top-end",
+      theme: "dark",
+      toast: true,
+    })
 
-  })
+  } catch (error) {
+    
 
-  // El método splice recibe dos parámetros: el índice del elemento a borrar y la cantidad de elementos a borrar a partir de este indice
-  games.splice(indice, 1);
+  }
 
-  pintarJuegos(games);
+
+  // // 1. recibir el id del juego a borrar.
+  // // 2. Buscar en el array de juegos la posición del juego con ese id.
+  // // 3. Borrar el juego del array de juegos haciendo un splice
+  // const indice = games.findIndex((elemento) => {
+  //   // Si es el elemnto que busco debería coindidir elemento.id con el idenficador
+  //   // Para determinar que es el elemento que busco, devuelvo true, sino devuelvo false    
+  //   if(elemento.id === idenficador ) {
+
+  //     return true
+  //   }
+  //   return false
+
+  // })
+
+  // // El método splice recibe dos parámetros: el índice del elemento a borrar y la cantidad de elementos a borrar a partir de este indice
+  // games.splice(indice, 1);
+
+  // pintarJuegos(games);
 }
+
+
+
+
+
 
 // Una vez que se cargó la página, se pintan los juegos en la tabla
 pintarJuegos(games);
